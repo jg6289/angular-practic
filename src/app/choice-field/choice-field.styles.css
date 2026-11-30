@@ -1,41 +1,54 @@
 /* ============================================================
    sf-choice-field 的樣式
-   就像原生 CSS 的 .class：改這裡，所有用到的地方一起變。
-   顏色、圓角寫成 var(--sf-*, 預設值)，讓使用者可以用 CSS 變數覆寫。
+   數值集中在 @theme；使用者覆寫 --color-sf-* / --radius-sf 即可改外觀。
+   @utility 相當於原生 CSS 的 .class：改這裡，所有用到的地方一起變。
    ============================================================ */
 
-
 @theme {
-  --color-sf-hover:#f3f4f6;
-  --color-sf-border:#d1d5db;
-  --color-sf-check-border:#2563eb;
-  --color-sf-check-bg:#2563eb;
-  --radius-sf-radius:0px;
+  --color-sf-bg:#ffffff;          /* 背景 */
+  --color-sf-text:#1f2937;        /* 文字 */
+  --color-sf-muted:#6b7280;       /* placeholder 文字 */
+  --color-sf-border:#d1d5db;      /* 框線 */
+  --color-sf-hover:#f3f4f6;       /* 懸浮背景 */
+  --color-sf-primary:#2563eb;     /* 主色：選中背景、框線、文字 */
+  --color-sf-on-primary:#ffffff;  /* 主色上的文字 */
+  --radius-sf:0px;                /* 圓角 */
 }
+
+
+/* ===== 共用 ===== */
+@utility sf-clear {
+  @apply absolute right-8 top-1/2 -translate-y-1/2
+         flex items-center justify-center w-6 h-6
+         border-0 bg-transparent
+         text-sf-muted hover:bg-sf-hover
+}
+ 
+
+/* ===== button-group 模式 ===== */
 
 /* 選項按鈕 */
 @utility sf-option {
   /* 基本外觀 */
-  @apply flex items-center justify-center 
-        -ml-px h-10 px-4 whitespace-nowrap text-sm
-         border border-sf-border
-         bg-[var(--sf-color-bg,#ffffff)] text-[var(--sf-color-text,#1f2937)];
-  
+  @apply flex items-center justify-center
+         -ml-px h-10 px-4 whitespace-nowrap text-sm
+         border border-sf-border bg-sf-bg text-sf-text;
+
   /* 第一顆、最後一顆的圓角（按鈕連在一起） */
-  @apply first:ml-0 first:rounded-l-sf-radius last:rounded-r-sf-radius;
+  @apply first:ml-0 first:rounded-l-sf last:rounded-r-sf;
 
   /* 滑鼠移上去（未選中時） */
   @apply not-aria-checked:hover:bg-sf-hover;
 
   /* 被選中 */
-  @apply aria-checked:relative aria-checked:z-10 aria-checked:text-white
-         aria-checked:border-sf-check-border
-         aria-checked:bg-sf-check-bg;
+  @apply aria-checked:relative aria-checked:z-10
+         aria-checked:border-sf-primary aria-checked:bg-sf-primary
+         aria-checked:text-sf-on-primary;
 
   /* 停用 */
   @apply disabled:cursor-not-allowed disabled:opacity-50;
 
-  /* 必填錯誤時，邊框變紅 */
+  /* 必填錯誤時，邊框變紅（固定，不開放） */
   @apply group-data-[invalid=true]:border-red-600;
 }
 
@@ -44,71 +57,32 @@
 /* 觸發框：填滿容器寬度 */
 @utility sf-trigger {
   @apply flex w-full h-10 items-center justify-between gap-2 px-3 text-sm text-left cursor-pointer
-         border border-sf-border rounded-sf-radius
-         bg-[var(--sf-color-bg,#ffffff)] text-[var(--sf-color-text,#1f2937)];
+         border border-sf-border rounded-sf bg-sf-bg text-sf-text;
   @apply disabled:cursor-not-allowed disabled:opacity-50;
   @apply group-data-[invalid=true]:border-red-600;
 }
 
 /* 尚未選擇時的提示文字 */
 @utility sf-placeholder {
-  @apply text-[var(--sf-color-muted,#9ca3af)];
+  @apply text-sf-muted;
 }
 
 /* 下拉面板：出現在觸發框正下方，寬度與觸發框相同 */
 @utility sf-panel {
   @apply absolute left-0 right-0 top-full z-10 mt-1 py-1 max-h-60 overflow-y-auto
-         border border-sf-border rounded-sf-radius
-         bg-[var(--sf-color-bg,#ffffff)] shadow-lg;
+         border border-sf-border rounded-sf bg-sf-bg shadow-lg;
 }
 
 /* 面板中的每個選項 */
 @utility sf-panel-option {
   @apply flex w-full h-10 items-center justify-between px-3 text-sm text-left cursor-pointer
-         bg-transparent border-0 text-[var(--sf-color-text,#1f2937)];
+         bg-transparent border-0 text-sf-text;
   @apply hover:bg-sf-hover;
-  @apply aria-selected:text-[var(--sf-color-primary,#2563eb)] aria-selected:font-bold;
+  @apply aria-selected:text-sf-primary aria-selected:font-bold;
   @apply disabled:cursor-not-allowed disabled:opacity-50;
 }
 
-
-
 /* ===== popover 模式 ===== */
 
-/* 面板：分成「搜尋列／清單／底部按鈕」三區，只有清單會捲動 */
-@utility sf-popover {
-  @apply absolute left-0 right-0 top-full z-10 mt-1 flex flex-col
-         border border-sf-border rounded-sf-radius
-         bg-[var(--sf-color-bg,#ffffff)] shadow-lg;
-}
 
-/* 頂部搜尋列 */
-@utility sf-search {
-  @apply block m-2 h-8 px-2 text-sm
-         border border-sf-border rounded-sf-radius
-         bg-[var(--sf-color-bg,#ffffff)] text-[var(--sf-color-text,#1f2937)];
-}
 
-/* 中間的清單：超過高度時捲動 */
-@utility sf-popover-list {
-  @apply max-h-48 overflow-y-auto border-y border-sf-border;
-}
-
-/* 底部按鈕列 */
-@utility sf-popover-footer {
-  @apply flex justify-end gap-2 p-2;
-}
-
-/* 一般按鈕（取消） */
-@utility sf-btn {
-  @apply h-8 px-3 text-sm cursor-pointer
-         border border-sf-border rounded-sf-radius
-         bg-[var(--sf-color-bg,#ffffff)] text-[var(--sf-color-text,#1f2937)];
-  @apply hover:bg-sf-hover;
-}
-
-/* 主要按鈕（套用） */
-@utility sf-btn-primary {
-  @apply h-8 px-3 text-sm cursor-pointer text-white
-         border border-sf-check-border rounded-sf-radius bg-sf-check-bg;
-}
