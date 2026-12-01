@@ -5,18 +5,18 @@
       @for (o of options(); track o.value) {
         <button type="button" role="radio" class="sf-option"
                 [attr.aria-checked]="o.value === value()"
-                [disabled]="disabled() || o.disabled"
+                [disabled]="isDisabled() || o.disabled"
                 (click)="pick(o.value)">
           {{ o.label }}
         </button>
       }
     </div>
-  } @else if (displayMode() === 'select') {
+  } @else {
     <!-- select：觸發框＋下拉面板 -->
     <div class="relative">
-      <button type="button" class="sf-trigger"  
+      <button type="button" class="sf-trigger"
               [attr.aria-expanded]="open()"
-              [disabled]="disabled()"
+              [disabled]="isDisabled()"
               (click)="toggle()" (keydown.escape)="open.set(false)">
         @if (selectedLabel(); as text) {
           <span class="truncate">{{ text }}</span>
@@ -24,7 +24,12 @@
           <span class="truncate sf-placeholder">{{ placeholder() }}</span>
         }
         <span aria-hidden="true">▾</span>
-      </button> <button aria-hidden="false" class="sf-clear" (click)="clear()">x</button>
+      </button>
+
+      <!-- 清除鈕：有值且未停用時才顯示 -->
+      @if (selectedLabel() && !isDisabled()) {
+        <button type="button" class="sf-clear" aria-label="清除" (click)="clear()">×</button>
+      }
 
       @if (open()) {
         <div role="listbox" class="sf-panel" (keydown.escape)="open.set(false)">
@@ -36,47 +41,6 @@
               {{ o.label }}
             </button>
           }
-        </div>
-      }
-    </div>
-    } @else {
-    <!-- popover：觸發框＋面板（搜尋列／清單／取消、套用） -->
-    <div class="relative">
-      <button type="button" class="sf-trigger"
-              [attr.aria-expanded]="open()"
-              [disabled]="isDisabled()"
-              (click)="toggle()" (keydown.escape)="cancel()">
-        @if (selectedLabel(); as text) {
-          <span class="truncate">{{ text }}</span>
-        } @else {
-          <span class="truncate sf-placeholder">{{ placeholder() }}</span>
-        }
-        <span aria-hidden="true">▾</span>
-      </button>
-      @if (selectedLabel() && !isDisabled()) {
-        <button type="button" class="sf-clear" aria-label="清除" (click)="clear()">×</button>
-      }
-
-      @if (open()) {
-        <div class="sf-popover" (keydown.escape)="cancel()">
-          <input type="text" class="sf-search" placeholder="搜尋…" />
-
-          <div role="listbox" class="sf-popover-list">
-            @for (o of options(); track o.value) {
-              <button type="button" role="option" class="sf-panel-option"
-                      [attr.aria-selected]="o.value === draft()"
-                      [disabled]="o.disabled"
-                      (click)="choose(o.value)">
-                {{ o.label }}
-                @if (o.value === draft()) { <span aria-hidden="true">✓</span> }
-              </button>
-            }
-          </div>
-
-          <div class="sf-popover-footer">
-            <button type="button" class="sf-btn" (click)="cancel()">取消</button>
-            <button type="button" class="sf-btn-primary" (click)="apply()">套用</button>
-          </div>
         </div>
       }
     </div>

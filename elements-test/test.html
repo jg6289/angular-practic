@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">        
+  <title>sf-choice-field 測試（純 HTML，沒有 Angular）</title>
+  <!-- 引入元件的 CSS -->
+  <link rel="stylesheet" href="../dist/sf-elements/browser/styles.css">
+  <style>
+    /* 模擬使用者：用原生 CSS 覆寫變數 */
+    .green { --color-sf-primary: #16a34a; }
+    .box { width: 360px; margin: 24px; }
+  </style>
+</head>
+<body>
+  <div class="box green">
+    <p>狀態（button-group）</p>
+    <sf-choice-field id="status" display-mode="button-group"></sf-choice-field>
+  </div>
+
+  <div class="box">
+    <p>部門（select）</p>
+    <sf-choice-field id="dept" display-mode="select" placeholder="請選擇部門"></sf-choice-field>
+  </div>
+
+  <p style="margin:24px">目前的值：<span id="out">（尚未選擇）</span></p>
+
+  <!-- 引入元件的 JS -->
+  <script type="module" src="../dist/sf-elements/browser/main.js"></script>
+
+  <script type="module">
+    // 等瀏覽器註冊好 <sf-choice-field>
+    await customElements.whenDefined('sf-choice-field');
+
+    // 陣列不能寫在 HTML 屬性上，用 JS 設定
+    document.getElementById('status').options = [
+      { value: 'all', label: '全部' },
+      { value: 'active', label: '啟用' },
+      { value: 'off', label: '停用' },
+    ];
+    document.getElementById('dept').options = [
+      { value: 'rd', label: '研發部' },
+      { value: 'sales', label: '業務部' },
+      { value: 'admin', label: '行政部' },
+    ];
+
+    // 取值：監聽元件發出的事件
+    const out = document.getElementById('out');
+    document.querySelectorAll('sf-choice-field').forEach(el => {
+      el.addEventListener('valueChange', e => {
+        out.textContent = `${el.id} = ${e.detail}`;
+      });
+    });
+  </script>
+</body>
+</html>
