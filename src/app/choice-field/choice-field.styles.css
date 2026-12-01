@@ -4,6 +4,8 @@
    @utility 相當於原生 CSS 的 .class：改這裡，所有用到的地方一起變。
    ============================================================ */
 
+
+
 @theme {
   --color-sf-bg:#ffffff;          /* 背景 */
   --color-sf-text:#1f2937;        /* 文字 */
@@ -84,5 +86,38 @@
 
 /* ===== popover 模式 ===== */
 
+/* 面板：搜尋列／清單／底部按鈕，只有清單會捲動 */
+@utility sf-popover {
+  @apply absolute left-0 right-0 top-full z-10 mt-1 flex flex-col
+         border border-sf-border rounded-sf bg-sf-bg shadow-lg;
+}
 
+/* 頂部搜尋列 */
+@utility sf-search {
+  @apply block m-2 h-8 px-2 text-sm
+         border border-sf-border rounded-sf bg-sf-bg text-sf-text;
+}
+
+/* 中間的清單：超過高度時捲動 */
+@utility sf-popover-list {
+  @apply max-h-48 overflow-y-auto border-y border-sf-border;
+}
+
+/* 底部按鈕列 */
+@utility sf-popover-footer {
+  @apply flex justify-end gap-2 p-2;
+}
+
+/* 一般按鈕（取消） */
+@utility sf-btn {
+  @apply h-8 px-3 text-sm cursor-pointer
+         border border-sf-border rounded-sf bg-sf-bg text-sf-text;
+  @apply hover:bg-sf-hover;
+}
+
+/* 主要按鈕（套用） */
+@utility sf-btn-primary {
+  @apply h-8 px-3 text-sm cursor-pointer
+         border border-sf-primary rounded-sf bg-sf-primary text-sf-on-primary;
+}
 

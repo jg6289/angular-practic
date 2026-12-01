@@ -8,7 +8,7 @@ export interface ChoiceOption {
 }
 
 @Component({
-  selector: 'abc',
+  selector: 'sf-choice-field',
   templateUrl: './choice-field.html',
   host: {
     class: 'group block',
@@ -28,6 +28,7 @@ export class ChoiceField implements ControlValueAccessor {
   
   // select 模式：面板是否展開、觸發框要顯示的文字
   protected open = signal(false);
+  protected draft = signal<string | null>(null);
   protected selectedLabel = computed(
     () => this.options().find(o => o.value === this.value())?.label ?? null,
   );
@@ -73,12 +74,34 @@ export class ChoiceField implements ControlValueAccessor {
 
   protected clear() {
     this.value.set(null);
+    this.onChange(null);
   }
 
 
   protected toggle() {
-    this.open.update(o => !o);
+  if (!this.open() && this.displayMode() === 'popover') {
+    this.draft.set(this.value());
   }
+  this.open.update(o => !o);
+}
+// popover：點選項只改暫存
+protected choose(v: string) {
+  this.draft.set(v);
+}
+
+// popover：套用 → 寫入 value 並通知表單
+protected apply() {
+  const v = this.draft();
+  this.value.set(v);
+  this.onChange(v);
+  this.open.set(false);
+  this.onTouched();
+}
+
+// popover：取消 → 只收起，value 不變
+protected cancel() {
+  this.open.set(false);
+}
 
   // 焦點離開整個元件時：收起面板、通知表單已操作過
   protected onFocusOut(e: FocusEvent) {
