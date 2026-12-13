@@ -17,10 +17,15 @@ export interface ChoiceOption {
 })
 export class ChoiceField implements ControlValueAccessor {
   // ===== 對外參數 =====
+  /** 顯示方式：下拉選單或按鈕群組 */
   displayMode = input<'button-group' | 'select'>('select');
+  /** 選項清單，可個別設定 disabled */
   options = input<ChoiceOption[]>([]);
+  /** 目前選取的值，未選取為 null */
   value = model<string | null>(null);
+  /** 是否停用整個元件（也可由表單的 disable() 控制） */
   disabled = input(false);
+  /** select 模式未選取時顯示的文字 */
   placeholder = input('請選擇');
 
   // ===== 內部狀態 =====

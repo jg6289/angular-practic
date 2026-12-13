@@ -100,7 +100,11 @@
               "-e",
               "json",
               "-d",
-              "."
+              ".",
+              "--disablePrivate",
+              "--disableProtected",
+              "--disableInternal",
+              "--disableLifeCycleHooks"
             ],
             "port": 6006
           }
@@ -115,7 +119,11 @@
               "-e",
               "json",
               "-d",
-              "."
+              ".",
+              "--disablePrivate",
+              "--disableProtected",
+              "--disableInternal",
+              "--disableLifeCycleHooks"
             ],
             "outputDir": "storybook-static"
           }
