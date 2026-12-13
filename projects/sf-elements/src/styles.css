@@ -1,0 +1,8 @@
+/* You can add global styles to this file, and also import other style files */
+/* 不載入 Tailwind 的重設樣式（preflight），避免影響使用者的頁面 */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* 元件的 @theme 與 @utility */
+@import "../../../src/app/choice-field/choice-field.styles.css";

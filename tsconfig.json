@@ -29,6 +29,12 @@
     },
     {
       "path": "./tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/sf-elements/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/sf-elements/tsconfig.spec.json"
     }
   ]
 }
