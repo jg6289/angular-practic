@@ -42,3 +42,10 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 push.bat
+
+*storybook.log
+storybook-static
+
+documentation.json
+storybook-static/
+debug-storybook.log
