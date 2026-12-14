@@ -23,9 +23,7 @@ export interface ChoiceOption {
  * | `--color-sf-on-primary` | `#ffffff` | 選中按鈕上的文字 |
  * | `--radius-sf` | `0px` | 圓角 |
  *
- * 必填錯誤時的紅色框線固定，不開放修改。
  */
-
 @Component({
   selector: 'sf-choice-field',
   templateUrl: './choice-field.html',
