@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/angular';
 import { ChoiceField } from './choice-field';
 
 const meta: Meta<ChoiceField> = {
-  title: 'Form/ChoiceField',
+  title: 'ChoiceField',
   component: ChoiceField,
   tags: ['autodocs'],
   args: {
@@ -13,7 +13,6 @@ const meta: Meta<ChoiceField> = {
     ],
   },
 };
-export default meta;
 type Story = StoryObj<ChoiceField>;
 
 export const Default: Story = {};
