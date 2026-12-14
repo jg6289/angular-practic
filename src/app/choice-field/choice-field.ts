@@ -7,6 +7,25 @@ export interface ChoiceOption {
   disabled?: boolean;
 }
 
+/**
+ * 選擇欄位：支援下拉選單（select）與按鈕群組（button-group）兩種顯示方式。
+ *
+ * **可自訂的 CSS 變數**（設定在 sf-choice-field 或其上層元素）
+ *
+ * | 變數 | 預設值 | 用途 |
+ * |---|---|---|
+ * | `--color-sf-bg` | `#ffffff` | 背景 |
+ * | `--color-sf-text` | `#1f2937` | 文字 |
+ * | `--color-sf-muted` | `#6b7280` | placeholder、清除鈕 |
+ * | `--color-sf-border` | `#d1d5db` | 框線 |
+ * | `--color-sf-hover` | `#f3f4f6` | 懸浮背景 |
+ * | `--color-sf-primary` | `#2563eb` | 選中狀態 |
+ * | `--color-sf-on-primary` | `#ffffff` | 選中按鈕上的文字 |
+ * | `--radius-sf` | `0px` | 圓角 |
+ *
+ * 必填錯誤時的紅色框線固定，不開放修改。
+ */
+
 @Component({
   selector: 'sf-choice-field',
   templateUrl: './choice-field.html',
